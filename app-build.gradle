@@ -1,3 +1,4 @@
+
 plugins {
     id 'com.android.application'
 }
@@ -32,4 +33,6 @@ android {
 dependencies {
     // Open-source USB (UVC) camera library: talks to USB cameras directly, no root needed.
     implementation 'com.herohan:UVCAndroid:1.0.13'
+    // Keeps all Kotlin helper libraries on one version (fixes "Duplicate class kotlin...").
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
 }
