@@ -1,0 +1,36 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put files into their folders
+        run: |
+          if [ ! -d app ]; then
+            J=app/src/main/java/com/carcams/dualview
+            mkdir -p $J app/src/main/res/xml app/src/main/res/drawable
+            mv app-build.gradle app/build.gradle
+            mv AndroidManifest.xml app/src/main/
+            mv device_filter.xml app/src/main/res/xml/
+            mv ic_launcher.xml app/src/main/res/drawable/
+            mv *.java $J/
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DualCameras-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
